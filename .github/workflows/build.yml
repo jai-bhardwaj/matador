@@ -12,7 +12,9 @@ concurrency:
 
 jobs:
   build:
-    runs-on: macos-15
+    # Apple-silicon runners are often booked out and the job then dies unstarted.
+    # The Intel one starts at once and cross-compiles the arm64 release build.
+    runs-on: macos-15-intel
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v5
